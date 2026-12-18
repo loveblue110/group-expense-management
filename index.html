@@ -446,7 +446,7 @@ const banner = () => MODE === "local"
 
 function homeView() {
   const gs = vals(DB.groups).sort((a, b) => (a.order || 0) - (b.order || 0));
-  return `<header class="top"><h1>회비 정산</h1><button class="icon" data-a="globalSettings" aria-label="설정">⚙</button></header>
+  return `<header class="top"><h1>Group Expense Management</h1><button class="icon" data-a="globalSettings" aria-label="설정">⚙</button></header>
   <main class="pad">${banner()}${gs.length ? gs.map(groupCard).join("") : emptyView()}</main>`;
 }
 function groupCard(g) {
