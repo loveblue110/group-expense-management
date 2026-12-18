@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1d6b5a">
-<title>회비 정산</title>
+<title>Group Expense Management</title>
 <style>
 :root{
   --bg:#f5f4ef; --card:#ffffff; --ink:#1d2625; --muted:#657270; --line:#e2e0d8;
@@ -416,10 +416,10 @@ function render() {
   const app = $("#app");
   if (MODE === "firebase") {
     if (INIT_FAIL || (USER && AUTH_MSG)) { app.innerHTML = errorView(); return; }
-    if (!AUTH_READY) { app.innerHTML = `<div class="pad center" style="padding-top:30vh"><div class="logo">회비 정산</div><p class="sub">불러오는 중…</p></div>`; return; }
+    if (!AUTH_READY) { app.innerHTML = `<div class="pad center" style="padding-top:30vh"><div class="logo">Group Expense Management</div><p class="sub">불러오는 중…</p></div>`; return; }
     if (!USER) { app.innerHTML = loginView(); return; }
   }
-  if (!READY) { app.innerHTML = `<div class="pad center" style="padding-top:30vh"><div class="logo">회비 정산</div><p class="sub">불러오는 중…</p></div>`; return; }
+  if (!READY) { app.innerHTML = `<div class="pad center" style="padding-top:30vh"><div class="logo">Group Expense Management</div><p class="sub">불러오는 중…</p></div>`; return; }
   const r = route();
   const y = window.scrollY;
   app.innerHTML = r.gid ? groupView(DB.groups[r.gid], r.tab) : homeView();
@@ -428,7 +428,7 @@ function render() {
 
 function loginView() {
   return `<div class="pad center" style="padding-top:22vh">
-    <div class="logo">회비 정산</div>
+    <div class="logo">Group Expense Management</div>
     <p class="sub">본인 Google 계정으로 로그인하세요.</p>
     ${AUTH_MSG ? `<div class="note bad">${esc(AUTH_MSG)}</div>` : ""}
     <button class="btn primary block" data-a="signIn" style="max-width:320px;margin:18px auto 0">Google로 로그인</button>
@@ -436,7 +436,7 @@ function loginView() {
 }
 function errorView() {
   return `<div class="pad center" style="padding-top:22vh">
-    <div class="logo">회비 정산</div>
+    <div class="logo">Group Expense Management</div>
     <div class="note bad mt">${esc(AUTH_MSG)}</div>
     <button class="btn block" data-a="signOut" style="max-width:320px;margin:18px auto 0">다른 계정으로 로그인</button>
   </div>`;
