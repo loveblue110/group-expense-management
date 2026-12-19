@@ -153,6 +153,7 @@ td small{display:block;font-size:11px;color:var(--muted);font-weight:500}
 .mt{margin-top:12px}
 .hint{font-size:13px;color:var(--muted)}
 .sep{height:1px;background:var(--line);margin:14px 0}
+@media (min-width:700px){:is([data-a="paySave"],[data-a="cellPayAdd"],[data-a="ledgerSave"],[data-a="jSave"],[data-a="periodSave"],[data-a="memberSave"],[data-a="groupSave"],[data-a="groupCreate"])::after{content:"Alt+S";margin-left:8px;font-size:11px;font-weight:600;opacity:.6;letter-spacing:0}}
 .logo{font-size:clamp(26px,8vw,36px);font-weight:900;letter-spacing:-.03em;line-height:1.15;word-break:keep-all}
 </style>
 </head>
@@ -1193,15 +1194,17 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal
 const SAVE_ACTS = ["paySave", "cellPayAdd", "ledgerSave", "jSave", "periodSave", "memberSave", "groupSave", "groupCreate"];
 const SAVE_SEL = SAVE_ACTS.map((a) => `[data-a="${a}"]`).join(",");
 document.addEventListener("keydown", (e) => {
-  if (!e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.code !== "KeyS" || e.repeat) return;
+  const isS = e.code === "KeyS" || e.keyCode === 83 || /^[sSㄴ]$/.test(e.key || "");
+  if (!e.altKey || e.ctrlKey || e.metaKey || !isS || e.repeat) return;
   const m = $("#modal");
   const scope = m && m.classList.contains("open") ? m : document.getElementById("app") || document.body;
   const btn = scope.querySelector(SAVE_SEL);
   if (!btn || btn.disabled) return;
   e.preventDefault();
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  e.stopPropagation();
   btn.click();
-});
+}, true);
 document.addEventListener("mouseover", (e) => { const b = e.target.closest && e.target.closest(SAVE_SEL); if (b && !b.title) b.title = "Alt+S로 저장"; });
 window.addEventListener("hashchange", () => { closeModal(); render(); window.scrollTo(0, 0); });
 let importGid = null;
